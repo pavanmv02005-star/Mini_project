@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>PhishGuard | URL Security Scanner</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='styles.css') }}">
+</head>
+
+<body>
+
+    <nav class="navbar">
+        <div class="logo">🛡️ PhishGuard</div>
+
+        <div>
+            <a href="/">Home</a>
+        </div>
+    </nav>
+
+    <main class="container">
+
+        <div class="badge">
+            CYBERSECURITY MINI-PROJECT
+        </div>
+
+        <h1>
+            Stay Safe from <span class="highlight">Phishing</span>
+        </h1>
+
+        <p class="subtitle">
+            Analyze suspicious website URLs and understand
+            potential security risks before visiting them.
+        </p>
+
+        <section class="scanner">
+
+            <form method="POST" action="/">
+                <label for="url">Enter a website URL</label>
+
+                <div class="input-row">
+                    <input
+                        type="url"
+                        id="url"
+                        name="url"
+                        placeholder="https://example.com"
+                        required
+                    >
+
+                    <button type="submit">
+                        🔍 Scan URL
+                    </button>
+                </div>
+            </form>
+            
+            {% if result %}
+<div class="result-box">
+    <h2>Scan Results</h2>
+
+    <p>
+        <strong>Scanned URL:</strong>
+        {{ result.url }}
+    </p>
+
+    <p>
+        <strong>Risk Score:</strong>
+        {{ result.score }}/100
+    </p>
+
+    <h3>Risk Level: {{ result.result }}</h3>
+
+    <h3>Detection Reasons:</h3>
+
+    <ul>
+        {% for reason in result.reasons %}
+        <li>{{ reason }}</li>
+        {% endfor %}
+    </ul>
+</div>
+{% endif %}
+
+            <p class="note">
+                ⚠️ This tool provides preliminary URL analysis.
+                It cannot guarantee that a website is safe.
+            </p>
+
+        </section>
+
+        <section class="features">
+
+            <div class="feature-card">
+                <h3>🔎 URL Analysis</h3>
+                <p>
+                    Examine URL structure and identify
+                    potentially suspicious patterns.
+                </p>
+            </div>
+
+            <div class="feature-card">
+                <h3>🛡️ Risk Assessment</h3>
+                <p>
+                    Understand detected warning signs
+                    through an explainable risk score.
+                </p>
+            </div>
+
+            <div class="feature-card">
+                <h3>📋 Scan History</h3>
+                <p>
+                    Keep a record of previous URL
+                    assessments for later review.
+                </p>
+            </div>
+
+        </section>
+
+        <div class="dashboard-stats">
+
+    <div class="stat-card">
+        <h3>Total Scans</h3>
+        <p>{{ stats.total }}</p>
+    </div>
+
+    <div class="stat-card">
+        <h3>Low Risk</h3>
+        <p>{{ stats.low_risk }}</p>
+    </div>
+
+    <div class="stat-card">
+        <h3>Suspicious</h3>
+        <p>{{ stats.suspicious }}</p>
+    </div>
+
+    <div class="stat-card">
+        <h3>High Risk</h3>
+        <p>{{ stats.high_risk }}</p>
+    </div>
+
+</div>
+
+    </main>
+
+</body>
+</html>
